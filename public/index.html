@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a1025" />
+    <meta name="description" content="Catch stars, dodge meteors, and beat your best score in Starfall Arcade." />
+    <title>Starfall Arcade</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><span>STARFALL <em>ARCADE</em></span></div>
+        <button class="icon-button" id="soundButton" type="button" aria-label="Mute sound" aria-pressed="false">♪</button>
+      </header>
+
+      <section class="intro" aria-labelledby="gameTitle">
+        <p class="eyebrow">A tiny cosmic challenge</p>
+        <h1 id="gameTitle">Catch the light.<br /><span>Outrun the dark.</span></h1>
+        <p>Gather stars, dodge meteors, and keep your streak alive.</p>
+      </section>
+
+      <section class="game-card" aria-label="Starfall game">
+        <div class="scorebar" aria-live="polite">
+          <div><span class="score-label">SCORE</span><strong id="score">0000</strong></div>
+          <div><span class="score-label">BEST</span><strong id="best">0000</strong></div>
+          <div><span class="score-label">LIVES</span><strong id="lives" aria-label="3 lives">♥ ♥ ♥</strong></div>
+        </div>
+        <div class="arena" id="arena">
+          <canvas id="gameCanvas" aria-label="Game area: move left and right to catch yellow stars and avoid red meteors"></canvas>
+          <div class="overlay" id="overlay">
+            <div class="overlay-content">
+              <div class="overlay-symbol" aria-hidden="true">✦</div>
+              <p class="overlay-kicker" id="overlayKicker">READY, PILOT?</p>
+              <h2 id="overlayTitle">The sky is yours.</h2>
+              <p id="overlayDescription">Catch the golden stars. Steer clear of the red meteors.</p>
+              <button class="primary-button" id="startButton" type="button">Start game <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+          <button class="pause-button" id="pauseButton" type="button" aria-label="Pause game" hidden>Ⅱ</button>
+        </div>
+        <div class="game-footer"><span>← → or A D to move</span><span>Drag on touch screens</span><span>Space to pause</span></div>
+      </section>
+      <p class="footnote">Made for five minute breaks among the stars.</p>
+    </main>
+  </body>
+</html>
